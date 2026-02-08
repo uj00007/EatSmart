@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EatSmart - Smart Pantry Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4ade80",
+                        "background-light": "#FDFBF7", /* Adjusted to Cream as requested */
+                        "background-dark": "#122017",
+                        "charcoal": "#333333",
+                        "cream-card": "#FFFFFF",
+                        "cream-border": "#EAE5DC",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal scrolling */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-charcoal dark:text-gray-100 antialiased min-h-screen flex flex-col">
+<!-- Sticky Glassmorphic Header -->
+<header class="sticky top-0 z-50 w-full backdrop-blur-md bg-background-light/80 dark:bg-background-dark/80 border-b border-cream-border/50 dark:border-white/5 transition-all duration-300">
+<div class="flex items-center justify-between px-6 pt-12 pb-4">
+<div class="flex items-center gap-3">
+<div class="relative group cursor-pointer">
+<div class="h-10 w-10 rounded-full bg-cover bg-center border-2 border-white dark:border-gray-700 shadow-sm" data-alt="User profile avatar of a smiling woman" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBwIISU5l-JyQwjElUIMGFWRoFyuUVYwgENQx42ARJpNMsu0NtXo19TbCuWDmCBl3t5DKn3FgB1tqgoXAu_bz7j6mKRDvk4KnAY5jD_7LyB0pmu2ekAS-j-Mo6MnNAo4CPWY94NRNTaRThY6wfqXcJyG-ry6fhI-MV1NqA6alUHa6hVvxGr1dAUVeptFZBAPgoPH1h7Q9Er_jr3bVgbuWodBwx1tPRqMaVV6eA-NQDWwDYpchE6W732W3UGnwGLhKQKLbR0fJPludU');"></div>
+<div class="absolute -bottom-1 -right-1 h-4 w-4 bg-primary rounded-full border-2 border-white dark:border-background-dark"></div>
+</div>
+<div class="flex flex-col">
+<h1 class="text-xl font-bold tracking-tight text-charcoal dark:text-white leading-tight">My Pantry</h1>
+<div class="flex items-center gap-1 text-xs font-medium text-green-600 dark:text-primary">
+<span class="material-symbols-outlined text-[16px] leading-none">eco</span>
+<span>Score: 92/100</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-white dark:bg-gray-800 text-charcoal dark:text-white shadow-sm border border-cream-border dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="flex items-center justify-center h-10 w-10 rounded-full bg-primary text-white shadow-md shadow-primary/30 hover:bg-green-500 transition-colors">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Category Pills - Horizontal Scroll -->
+<div class="w-full overflow-x-auto hide-scroll pb-4 px-6 flex gap-3">
+<button class="shrink-0 h-9 px-5 rounded-full bg-charcoal dark:bg-white text-white dark:text-charcoal text-sm font-bold shadow-md transition-transform active:scale-95">
+                All
+            </button>
+<button class="shrink-0 h-9 px-5 rounded-full bg-white dark:bg-gray-800 border border-cream-border dark:border-gray-700 text-charcoal dark:text-gray-300 text-sm font-medium shadow-sm whitespace-nowrap transition-transform active:scale-95">
+                Low Stock
+            </button>
+<button class="shrink-0 h-9 px-5 rounded-full bg-white dark:bg-gray-800 border border-cream-border dark:border-gray-700 text-charcoal dark:text-gray-300 text-sm font-medium shadow-sm whitespace-nowrap transition-transform active:scale-95">
+                Produce
+            </button>
+<button class="shrink-0 h-9 px-5 rounded-full bg-white dark:bg-gray-800 border border-cream-border dark:border-gray-700 text-charcoal dark:text-gray-300 text-sm font-medium shadow-sm whitespace-nowrap transition-transform active:scale-95">
+                Dairy
+            </button>
+<button class="shrink-0 h-9 px-5 rounded-full bg-white dark:bg-gray-800 border border-cream-border dark:border-gray-700 text-charcoal dark:text-gray-300 text-sm font-medium shadow-sm whitespace-nowrap transition-transform active:scale-95">
+                Grains
+            </button>
+</div>
+</header>
+<!-- Main Content Grid -->
+<main class="flex-1 px-4 py-4 pb-24 overflow-y-auto">
+<div class="grid grid-cols-2 gap-4">
+<!-- Card 1: Avocados -->
+<div class="bg-cream-card dark:bg-gray-800 p-4 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-cream-border dark:border-gray-700 flex flex-col gap-3 group transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="relative w-full aspect-square bg-green-50 dark:bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center">
+<img alt="Fresh avocados sliced and whole" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90" data-alt="Fresh organic avocados" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsoxbJwoXrii5nQq6l0InxFEe5ciwvLgjEJwmif9lPcRHCOcjqQL8OFc_7aB8JmMsueCL2rXcuC5t_IoLiUwpiVdSfYJnmdD0VGjLIzODyIgYmpX6W-OGTSivQDLoSvIuLK0ZfQx2f6rMLxUUgpOiPWwpG1Bcsp026CfUn_WBUUubrwXuD4SdFkfZQlLhUjkr7-asm0yJljrG1EChqlZtoo0U4JJ0sPLvEOIzjvYPNUziZY9F23tdpQou14wucU--g7hz3FJ_cQZo"/>
+<div class="absolute top-2 right-2 bg-white/90 dark:bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-full text-[10px] font-bold text-charcoal dark:text-white shadow-sm border border-black/5">
+                        3 left
+                    </div>
+</div>
+<div>
+<h3 class="font-bold text-charcoal dark:text-white text-base leading-tight mb-0.5">Avocados</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Organic • Hass</p>
+</div>
+<div class="mt-auto pt-2 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+<span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Auto-Refill</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 2: Oat Milk -->
+<div class="bg-cream-card dark:bg-gray-800 p-4 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-cream-border dark:border-gray-700 flex flex-col gap-3 group transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="relative w-full aspect-square bg-orange-50 dark:bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center">
+<img alt="Glass bottle of oat milk" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90" data-alt="Fresh oat milk in a bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJj633MC3s_dvjRo2fFlFN4LE_MUbzZQnpL0tRbk2J6KsSuq_rYuRX3DBCSBDoeRqzkLdXdHRWubbb3tAdBvobqlOjgxtzD_Kqqg6LQdLgEeDFTN79PVTPyPj2xTDA2NenTSakgMhsr3fEp-DZfDxEq-XzVQNbn-SmONH_1KyuHcWKeFhVhGdenlAFnNXdfeMwUxKKtLF_FiU7GEQjD5yk9eXNROw4u25im2lwcrNXPZj1x7ZlBZMMWLDj-wsJz22fT8yoZiVgVPo"/>
+<div class="absolute bottom-2 left-2 right-2 h-1.5 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[80%] rounded-full"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-charcoal dark:text-white text-base leading-tight mb-0.5">Oat Milk</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Oatly • Barista</p>
+</div>
+<div class="mt-auto pt-2 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+<span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Auto-Refill</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 3: Quinoa -->
+<div class="bg-cream-card dark:bg-gray-800 p-4 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-cream-border dark:border-gray-700 flex flex-col gap-3 group transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="relative w-full aspect-square bg-yellow-50 dark:bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center">
+<img alt="Uncooked quinoa grains in a bowl" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90" data-alt="Bowl of uncooked quinoa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy2OOKpq5XFrKVAB8Wqjf7SpWzQLRUcWfcvaGaTAC-IoxayWEH6hffimXAQYkL0BZ6Zt8MT8dpt5RihYxHmRC7TWLYT70mmilI0Z_16j8y0B2ykosLpHjPLG3-Hz7NepxNJT5kbGjHsbdkym3YHjstTQfBU-bJnBmvZ8Rnd0XzzIVSGaF9S4Cwcw3FamyFVFQrEQw8MRRud7uIa7HDGHrJTfl9YjSr7OsZIeMSWL8QX1TAdePFrB9BvpYRagj_o9QsoPnejvp-Vzg"/>
+<div class="absolute top-2 right-2 bg-white/90 dark:bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-full text-[10px] font-bold text-charcoal dark:text-white shadow-sm border border-black/5">
+                        1.5kg
+                    </div>
+</div>
+<div>
+<h3 class="font-bold text-charcoal dark:text-white text-base leading-tight mb-0.5">Quinoa</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Tricolor • Bulk</p>
+</div>
+<div class="mt-auto pt-2 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+<span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Auto-Refill</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 4: Greek Yogurt -->
+<div class="bg-cream-card dark:bg-gray-800 p-4 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-cream-border dark:border-gray-700 flex flex-col gap-3 group transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="relative w-full aspect-square bg-blue-50 dark:bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center">
+<img alt="Bowl of greek yogurt" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90" data-alt="Fresh greek yogurt in a bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdcqIzfWW5uaYuILUzjUb9EKAfJ0DgQcQSbrHW7_6lLLZaaAE6oufS_bKZqvr16POlDe_ZKOGgnIcGIltVE8EJVPFEVAU6WeUk1y5w64DrauZg3WiFt-cPKbm6tNUjZSRYhQlSEYC29N7kMJwW7imUX3vl-k0DYzTGHyHG1KPxpTu2gM0XALG8WlxuDwx9hHBKzcMADn49UxSPDaHdGfenve03M7dwgZP-_HOCVxrP4Bjxmc4kxhPkOqq_2yxHTvs9HC8paucVBvs"/>
+<div class="absolute bottom-2 left-2 right-2 h-1.5 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden">
+<div class="h-full bg-red-400 w-[15%] rounded-full"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-charcoal dark:text-white text-base leading-tight mb-0.5">Greek Yogurt</h3>
+<p class="text-xs text-red-500 font-semibold">Running Low</p>
+</div>
+<div class="mt-auto pt-2 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+<span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Auto-Refill</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 5: Bananas -->
+<div class="bg-cream-card dark:bg-gray-800 p-4 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-cream-border dark:border-gray-700 flex flex-col gap-3 group transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="relative w-full aspect-square bg-yellow-50 dark:bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center">
+<img alt="Bunch of bananas" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90" data-alt="Yellow ripe bananas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyD0ekQ0SSbTvCAZ43oggorq_4lVuNmH36tQwpZKTRbAoKIrrfpLplUz_bvNvWXaB4iSrtgOBA0zfV20zKwCX-5lyeI24ZQivq0QyYmiJ8cIpV0neEGJJ9PCd0TEL4sQsISZ7TJ7k3_PMar9r8I0Q3prW1B1KznxVZjeosZyUmg7VKJFK-Lv_lTji7GZQvT4Cily9SXk1lUXAMLgJJLIVHCqj0rCZansC9TC8R1RoKBlT2M0-AjD1JSxKZKSnTYt5tI4JiOZlfOCE"/>
+<div class="absolute top-2 right-2 bg-white/90 dark:bg-black/60 backdrop-blur-xs px-2 py-0.5 rounded-full text-[10px] font-bold text-charcoal dark:text-white shadow-sm border border-black/5">
+                        6 left
+                    </div>
+</div>
+<div>
+<h3 class="font-bold text-charcoal dark:text-white text-base leading-tight mb-0.5">Bananas</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Fair Trade</p>
+</div>
+<div class="mt-auto pt-2 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+<span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Auto-Refill</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Card 6: Eggs -->
+<div class="bg-cream-card dark:bg-gray-800 p-4 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] border border-cream-border dark:border-gray-700 flex flex-col gap-3 group transition-all hover:translate-y-[-2px] hover:shadow-lg">
+<div class="relative w-full aspect-square bg-gray-50 dark:bg-gray-700 rounded-lg overflow-hidden flex items-center justify-center">
+<img alt="Carton of eggs" class="w-full h-full object-cover mix-blend-multiply dark:mix-blend-normal opacity-90" data-alt="Brown eggs in carton" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDviKeG3Uwn1ZjeqWbiuGzEZX6dgBdR9Efiqy2BrLnU0XZ94KqbXiSkWcvcUvIZrlKkpSu2-nqt86njKkOv0DrBPHunCUYuG5hby_sxmO-Izvva97hVom2hTDlGIzIwFJmak5n9f8dXJ7_AwzRfk1jjNkFZgL47rGXVPl2c-r49mGyDY6jTxDC63J-tlzK6viH5SP9zmrzGKyMqiDTZJaChgijHCXmYhYPGCDmkbwIkdn-ILcsV9m4nVpzOy4WtQDkNQ6urA3rrOBQ"/>
+<div class="absolute bottom-2 left-2 right-2 h-1.5 bg-gray-200 dark:bg-gray-600 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[50%] rounded-full"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-charcoal dark:text-white text-base leading-tight mb-0.5">Free Range Eggs</h3>
+<p class="text-xs text-gray-500 dark:text-gray-400">Dozen</p>
+</div>
+<div class="mt-auto pt-2 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+<span class="text-[10px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">Auto-Refill</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="h-6"></div>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-cream-border dark:border-white/5 pb-5 pt-3">
+<div class="flex justify-around items-center px-4">
+<button class="flex flex-col items-center gap-1 w-16 group">
+<div class="w-12 h-8 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary fill-1">kitchen</span>
+</div>
+<span class="text-[10px] font-bold text-primary">Pantry</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group">
+<div class="w-12 h-8 rounded-full bg-transparent flex items-center justify-center group-hover:bg-gray-100 dark:group-hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">restaurant_menu</span>
+</div>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500">Meal Plan</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group">
+<div class="w-12 h-8 rounded-full bg-transparent flex items-center justify-center group-hover:bg-gray-100 dark:group-hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">shopping_cart</span>
+</div>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500">Shop</span>
+</button>
+<button class="flex flex-col items-center gap-1 w-16 group">
+<div class="w-12 h-8 rounded-full bg-transparent flex items-center justify-center group-hover:bg-gray-100 dark:group-hover:bg-gray-800 transition-colors">
+<span class="material-symbols-outlined text-gray-400 dark:text-gray-500">person</span>
+</div>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>

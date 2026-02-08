@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Pantry Variant 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2bee7c",
+                        "primary-content": "#0a3a1f",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#102218",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a3324",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glassmorphism {
+            background: rgba(16, 34, 24, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-gray-100 min-h-screen relative overflow-hidden flex flex-col justify-between">
+<!-- Background Decoration -->
+<div class="fixed top-[-10%] right-[-10%] w-[50%] h-[30%] bg-primary/20 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-blue-400/10 dark:bg-blue-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col h-full overflow-y-auto hide-scrollbar pb-32">
+<!-- Header -->
+<header class="px-6 pt-12 pb-6 flex items-end justify-between z-10 sticky top-0 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm transition-all">
+<div>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium mb-1 tracking-wide uppercase">EatSmart</p>
+<h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">My Pantry</h1>
+</div>
+<button class="group flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-content px-4 py-2.5 rounded-full shadow-lg shadow-primary/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-xl">barcode_scanner</span>
+<span class="text-sm font-bold pr-1">Scan</span>
+</button>
+</header>
+<!-- Stats / Quick Filters -->
+<div class="px-6 mb-8 z-10">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar pb-2">
+<button class="whitespace-nowrap bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 px-4 py-2 rounded-full text-sm font-medium shadow-sm active:bg-primary/10 transition-colors text-gray-900 dark:text-white">
+                    All Items <span class="ml-1 opacity-50">42</span>
+</button>
+<button class="whitespace-nowrap bg-primary text-primary-content px-4 py-2 rounded-full text-sm font-bold shadow-sm ring-2 ring-primary ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark">
+                    Expiring Soon <span class="ml-1 opacity-70">3</span>
+</button>
+<button class="whitespace-nowrap bg-surface-light dark:bg-surface-dark border border-gray-100 dark:border-gray-800 px-4 py-2 rounded-full text-sm font-medium shadow-sm active:bg-primary/10 transition-colors text-gray-900 dark:text-white">
+                    Low Stock <span class="ml-1 opacity-50">5</span>
+</button>
+</div>
+</div>
+<!-- Inventory List -->
+<main class="px-4 space-y-3 z-0">
+<h3 class="px-2 text-lg font-bold text-gray-900 dark:text-white mb-2">Recently Added</h3>
+<!-- Item 1 -->
+<div class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/50 hover:shadow-md transition-all active:scale-[0.99]">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+<img alt="Almond milk carton close up" class="w-full h-full object-cover" data-alt="Almond milk carton close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC52kGv5FIaLd_d2M0v0b2vgUNY1hi7uLv9Q02Gbs7D3mvgluY2kAmPot91BT_myEXwjcN03NANLJFeSUiEKI_r2BiwpGKo-T5pFQRg9hbqKNZRrNAEwbw24jzfck3TsfuuhM8M4_AEVQkk90-CNro8BZ8J4AZW4sA6pWCdQ2iPsj_9ZvpOes3EYl5gUqYcrp8DAS9QmUwpwnCN6VZG-mvV3W5Ra_JYUGgFrGtQDlNhuflrX-vK7s9xMHRXeVcp2DK8Ay8lVjdBw2c"/>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Organic Almond Milk</h4>
+<span class="material-symbols-outlined text-gray-400 text-lg cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Silk Brand • Dairy Free</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">access_time</span>
+                            Exp: 12 days
+                        </span>
+<span class="text-xs text-gray-400">1.5L Left</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/50 hover:shadow-md transition-all active:scale-[0.99]">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+<img alt="Bowl of steel cut oats" class="w-full h-full object-cover" data-alt="Bowl of steel cut oats" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf3KX9BM-3TGFvmoDYNM2XbjLy46Ek7AlbS4Mhue1KD92CvS-xNuMHXZyJ21Rhj9623cgnmUi86VR5XYxt1PiQYvsc29zKcU0pHa3rQAMLWuMuaGTIWyY4379Dyj3AhFgVHLHe87inFCefA-Wz-Q9EIcnbqylxdGGV6kZ1ndvMjjbqpo9ZYjfaalLZtKaewrOL_6kM5KXyj4RXhGHgtRjtw3rHPwOQQw6eghctN12YbPdrwop0VvNTXzDK75ejmrZpt4W3wIVHS5E"/>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Steel Cut Oats</h4>
+<span class="material-symbols-outlined text-gray-400 text-lg cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Whole Foods Bulk</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/20 text-green-800 dark:text-green-200 text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            Good for 6mo
+                        </span>
+<span class="text-xs text-gray-400">800g Left</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/50 hover:shadow-md transition-all active:scale-[0.99]">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+<img alt="White greek yogurt with spoon" class="w-full h-full object-cover" data-alt="White greek yogurt with spoon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4A86tuJRPHcIa76VwafX3DfXZVyNEau9gxAgcRal7PM963mM3TJ7I0ESfY6U4ljG0-sdAdhIdXroGLMUWLbNBxUhptd7NvcKqj8qmNJetiN-cQNQWwyqGpvENM_wSLBxOtWujCtRRiPsjtonLBEuM2SbwWtEFH6Z_c2N9j1vojMnIdv_g-gaaHizDi9TgYTcBH21EjEM8FU9wCzG4L15TJrxxGXbMj_hY8yklRn3Mbtqzn-64dHAMCcydhaHxbue6zNopDtIMca0"/>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Greek Yogurt</h4>
+<span class="material-symbols-outlined text-gray-400 text-lg cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Chobani • Plain</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                            Exp: 4 days
+                        </span>
+<span class="text-xs text-gray-400">1 Cup Left</span>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/50 hover:shadow-md transition-all active:scale-[0.99]">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+<img alt="Fresh green leafy spinach" class="w-full h-full object-cover" data-alt="Fresh green leafy spinach" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyPZOqCfnDbWfo_XqQIvYK91r7k-SEmrjbRbfX8jibJSqnqvmkolnUdYRhCwWB1d1PySXdGgszY5j6ikL00Adr9huIbY2g6ljo15sBMmR08NhYEO-sp67blPSLa_U437NplIZXuZ7FlcSSjSgHV6IUy77XPQS_c8Tr6KOwcm5am1T-8El0t0uy6OtjFYNLPuxD_MEoP-Xo6bhod4M4QvQmN-TPubZNg7LtckTPgcoZerRQpuO0Rg0-w3YGCsFGimwux6-QfsfqKmM"/>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Baby Spinach</h4>
+<span class="material-symbols-outlined text-gray-400 text-lg cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Organic Girl</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">access_time</span>
+                            Exp: 2 days
+                        </span>
+<span class="text-xs text-gray-400">Unopened</span>
+</div>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="group flex items-center gap-4 bg-surface-light dark:bg-surface-dark p-3 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800/50 hover:shadow-md transition-all active:scale-[0.99]">
+<div class="relative shrink-0">
+<div class="w-16 h-16 rounded-xl bg-gray-50 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+<img alt="Fresh orange carrots" class="w-full h-full object-cover" data-alt="Fresh orange carrots" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaXxvLY7oTKe4GRPwpUMT27PcKUfdsTnJeKCM_T6cU3g3Q2JWK9NtWHwtE0VtupBcWC1NDgV99JUUKigKHG2vp7Tygqa3CqMdIF3NTzLgSXuv_IK5gnG1PjtRaRVPInZ930rn6r_-SSnYzTSz9Gcd03XiRROHLFTtYExPIoe1r938tZs6q2X3q_WYKgMC2B5wEZKVwjsJzTSRFVGsGvXxKhNSEuW0RwYi1t_J9nVYr6Q0UbIzLBaF905_5xWliO-pi6Mmk7sOGE-M"/>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<h4 class="text-base font-bold text-gray-900 dark:text-white truncate">Carrots</h4>
+<span class="material-symbols-outlined text-gray-400 text-lg cursor-pointer hover:text-primary">more_vert</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 truncate">Farmers Market</p>
+<div class="flex items-center gap-2 mt-1">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-primary/20 text-green-800 dark:text-green-200 text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                            Good for 2wks
+                        </span>
+<span class="text-xs text-gray-400">1lb Bag</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Glassmorphic Overlay (Manual Add) -->
+<div class="absolute inset-x-0 bottom-0 z-30 flex flex-col justify-end pointer-events-none">
+<!-- Backdrop Shadow Gradient -->
+<div class="h-32 bg-gradient-to-t from-black/20 to-transparent w-full absolute bottom-0"></div>
+<!-- Card -->
+<div class="pointer-events-auto w-full glassmorphism rounded-t-3xl p-6 shadow-2xl transform translate-y-0 transition-transform duration-300 ease-out">
+<div class="w-12 h-1.5 bg-gray-300/50 dark:bg-gray-600/50 rounded-full mx-auto mb-6"></div>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold text-gray-900 dark:text-white">Add Item Manually</h2>
+<button class="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Name Input -->
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Product Name</label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 group-focus-within:text-primary transition-colors">inventory_2</span>
+</div>
+<input class="w-full bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl py-3 pl-10 pr-4 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" placeholder="e.g. Avocado Oil" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Category Input -->
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Category</label>
+<div class="relative">
+<select class="w-full appearance-none bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl py-3 px-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+<option>Pantry</option>
+<option>Fridge</option>
+<option>Freezer</option>
+</select>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Expiry Input -->
+<div class="space-y-1.5">
+<label class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider ml-1">Expiry Date</label>
+<input class="w-full bg-white/50 dark:bg-black/20 border border-gray-200 dark:border-gray-700 rounded-xl py-3 px-4 text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all [color-scheme:light] dark:[color-scheme:dark]" type="date"/>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary hover:bg-primary/90 text-primary-content font-bold py-3.5 rounded-xl shadow-lg shadow-primary/25 mt-2 flex items-center justify-center gap-2 transition-transform active:scale-[0.98]">
+<span class="material-symbols-outlined">add_circle</span>
+                    Save Item
+                </button>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 w-full bg-surface-light dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800 pb-safe pt-2 px-6 flex justify-between items-center z-40 hidden">
+<!-- Hidden in this view as Overlay is covering it, but logically exists for the app flow -->
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-2xl filled">kitchen</span>
+<span class="text-[10px] font-medium">Pantry</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-2xl">restaurant_menu</span>
+<span class="text-[10px] font-medium">Recipes</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-2xl">shopping_cart</span>
+<span class="text-[10px] font-medium">Shop</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined text-2xl">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</div>
+</nav>
+<!-- Visual Indicator for Bottom Nav (since overlay covers the real one usually) -->
+<!-- This assumes the overlay is "floating" slightly above the bottom or is a modal on top of nav -->
+<!-- In this specific design, the overlay acts as a bottom sheet covering the nav area for interaction focus -->
+</body></html>

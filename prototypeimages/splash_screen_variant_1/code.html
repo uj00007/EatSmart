@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EatSmart Splash Screen</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#44e47e",
+                        "background-light": "#f9f8f4", // Modified to match the "soft cream" requirement from description
+                        "background-dark": "#112117",
+                        "charcoal": "#0e1b13",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem", 
+                        "lg": "1rem", 
+                        "xl": "1.5rem", 
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities for Glassmorphism if Tailwind backdrop utilities aren't enough */
+        .glass-button {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden">
+<div class="relative flex h-screen w-full flex-col justify-between overflow-hidden">
+<!-- Background Elements (Subtle decoration) -->
+<div class="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none opacity-50"></div>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col items-center justify-center relative z-10 px-6 pt-20 pb-12">
+<!-- Hero Image Section -->
+<div class="flex-1 flex items-center justify-center w-full max-w-sm relative">
+<!-- Decorative subtle glow behind leaf -->
+<div class="absolute inset-0 bg-primary/20 blur-[80px] rounded-full transform scale-75"></div>
+<!-- Main Image -->
+<div class="relative w-full aspect-square bg-center bg-no-repeat bg-contain transform transition-transform duration-[2000ms] hover:scale-105" data-alt="Macro photography of fresh mint leaf with water droplets" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBcdfELWo5K0QwB75hZXaAhBBaN_SSlZVHUmaRWBwK_sET9XK0JSU8FH_WfEzKO0rBD-UVZpJMVAjlz13-jJbsWX5HgsNmOqYfDCEiYV5fjR97ilfNzufVy1nEpx1RfPwOShXFHCKQzVcWQv6S8_qUsDMQWh6mcLp5UNu4ZyGPD2F5ZC3u8f4Ex1EuaKqn6MF55dpswKdsTwm0jkDG7kEBrQIBZANcFK_wt__Kyjy2bQyAzmc77Ufaw_r6v60LvGzLlnduyMoO-RYQ");'>
+</div>
+</div>
+<!-- Brand Section -->
+<div class="flex flex-col items-center mt-8 mb-12">
+<h1 class="text-[#0e1b13] dark:text-white tracking-tight text-[40px] font-extrabold leading-tight text-center">
+                    EatSmart
+                </h1>
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium mt-2 tracking-wide uppercase opacity-80">
+                    Pure Nutrition Tech
+                </p>
+</div>
+<!-- Action Button Section -->
+<div class="w-full max-w-[320px] pb-8 safe-area-bottom">
+<button class="glass-button group relative flex w-full cursor-pointer items-center justify-between rounded-xl h-16 px-6 text-[#0e1b13] transition-all duration-300 hover:bg-white/60 active:scale-95">
+<span class="text-lg font-bold tracking-tight">Get Started</span>
+<div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-[#0e1b13] shadow-lg shadow-primary/30 transition-transform group-hover:translate-x-1">
+<span class="material-symbols-outlined text-[24px]">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Safe Area Spacer for Home Indicator -->
+<div class="h-6 w-full"></div>
+</div>
+</body></html>

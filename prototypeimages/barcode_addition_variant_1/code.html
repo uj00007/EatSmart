@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EatSmart Barcode Scanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e65e",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#112116",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom styles for the scanner overlay */
+        .scanner-overlay {
+            background: radial-gradient(circle at center, transparent 40%, rgba(17, 33, 22, 0.6) 70%, rgba(17, 33, 22, 0.9) 100%);
+        }
+        .scan-line {
+            animation: scan 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased overflow-hidden h-screen w-screen relative">
+<!-- Camera Feed Background Simulation -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" data-alt="Blurred grocery store shelf background implying camera view" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDsuPw5XpsD0qMR5DqrOX6fwUqcmZy68mbVtQYFaiGAnP584DKHp6UlPIkdm9PkR9H6z3b-GBfsROG-voMmif1nk_2AM0FsNHuTttv2NBoV9uIsYXiHjLIwoUlDp368SibY8-FdBr-5EhO21McqBDjLGpyqOpOfjtBNMBzB_aR1sEkaMxfE9lNH2hXfUXrD-JaNiZvOJLLWHmJenXXga4vDviLRT42G7af548vWPhhw4xW2mqZVqJg_BnApqDOx6Hef5XSlAa3rElk");'></div>
+<!-- Dark Overlay for UI contrast -->
+<div class="absolute inset-0 scanner-overlay"></div>
+</div>
+<!-- Top Navigation -->
+<div class="absolute top-0 left-0 w-full z-20 flex items-center justify-between p-6 pt-12">
+<button class="flex items-center justify-center size-12 rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-black/40 transition-colors border border-white/10">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-12 rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-black/40 transition-colors border border-white/10">
+<span class="material-symbols-outlined text-2xl">flash_on</span>
+</button>
+<button class="flex items-center justify-center size-12 rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-black/40 transition-colors border border-white/10">
+<span class="material-symbols-outlined text-2xl">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Main Scanner Area -->
+<div class="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
+<!-- Scanner Instructions -->
+<div class="mb-8 text-center bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full border border-white/5">
+<p class="text-white text-sm font-medium tracking-wide">Align code within frame</p>
+</div>
+<!-- Scanner Reticle (Squircle) -->
+<div class="relative size-72 rounded-[2rem] border-2 border-white/20 shadow-[0_0_0_100vmax_rgba(0,0,0,0.5)] overflow-hidden">
+<!-- Corner Accents -->
+<div class="absolute top-0 left-0 size-8 border-t-4 border-l-4 border-primary rounded-tl-2xl -mt-[2px] -ml-[2px]"></div>
+<div class="absolute top-0 right-0 size-8 border-t-4 border-r-4 border-primary rounded-tr-2xl -mt-[2px] -mr-[2px]"></div>
+<div class="absolute bottom-0 left-0 size-8 border-b-4 border-l-4 border-primary rounded-bl-2xl -mb-[2px] -ml-[2px]"></div>
+<div class="absolute bottom-0 right-0 size-8 border-b-4 border-r-4 border-primary rounded-br-2xl -mb-[2px] -mr-[2px]"></div>
+<!-- Scanning Animation Line -->
+<div class="absolute inset-x-0 h-[2px] bg-primary/80 shadow-[0_0_20px_rgba(25,230,94,0.6)] scan-line top-1/2"></div>
+<!-- Center Focus Indicator -->
+<div class="absolute inset-0 flex items-center justify-center opacity-30">
+<span class="material-symbols-outlined text-white text-4xl">center_focus_weak</span>
+</div>
+</div>
+<!-- Manual Entry Option -->
+<button class="mt-12 pointer-events-auto text-white/80 hover:text-primary text-sm font-semibold tracking-wide flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-lg">keyboard</span>
+            Enter barcode manually
+        </button>
+</div>
+<!-- Bottom Controls & Feedback -->
+<div class="absolute bottom-0 w-full z-20 p-6 pb-8 flex flex-col gap-4">
+<!-- Glassmorphic Recognition Card (Simulated "Item Recognized" State) -->
+<div class="bg-black/60 backdrop-blur-xl border border-white/10 p-4 rounded-2xl shadow-2xl animate-fade-in-up transform translate-y-0 transition-all duration-300">
+<div class="flex gap-4 items-center">
+<!-- Product Image Thumbnail -->
+<div class="relative size-16 shrink-0 rounded-xl overflow-hidden bg-white/5 border border-white/10">
+<div class="w-full h-full bg-cover bg-center" data-alt="Closeup of a greek yogurt container" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAqQIkCX-yDVBfN85NvqQ-tfOZBN00QRWRiudmKTiPiGi4Ftm380iWdIWyjrtGT4rvWMBOv8XixJFC4RtHqV0oMPTOhrmux3wUdiCaTDciY0JtCvDciqQ_35ESw_PPVCs9bS_vgQiWZMRZpTT7BejAxqKvLRToXKqKRuGL3P_IeOEQYzJBW5bKi7svRDyHzSZmr_d50tDoi4wrqUDdHSbZ1qEZEy-w7LjrbhqfePPKVKXAMSU0ma7XTOGgheKOKlfKj2IgaHtXiFn0");'></div>
+<div class="absolute inset-0 flex items-center justify-center bg-black/20">
+<span class="material-symbols-outlined text-white shadow-sm">check_circle</span>
+</div>
+</div>
+<!-- Product Details -->
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-0.5">
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Item Recognized</span>
+</div>
+<h3 class="text-white text-lg font-bold leading-tight truncate">Greek Yogurt</h3>
+<p class="text-white/60 text-sm mt-0.5 font-medium">120 kcal • 15g Protein</p>
+</div>
+<!-- Add Button -->
+<button class="shrink-0 bg-primary hover:bg-primary/90 text-background-dark font-bold p-3 rounded-xl transition-transform active:scale-95 flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<!-- Mode Switcher -->
+<div class="flex justify-center items-center gap-8 pt-2">
+<button class="size-12 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-2xl">history</span>
+</button>
+<button class="size-16 rounded-full bg-white text-background-dark flex items-center justify-center shadow-[0_0_20px_rgba(255,255,255,0.3)] hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-3xl">photo_camera</span>
+</button>
+<button class="size-12 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-2xl">image</span>
+</button>
+</div>
+</div>
+</body></html>

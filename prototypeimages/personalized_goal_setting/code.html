@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EatSmart - Goal Setting</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4ade80",
+                        "primary-dark": "#22c55e",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2e22",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header & Progress -->
+<div class="sticky top-0 z-20 flex w-full flex-col bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-sm pt-6 pb-2 px-6">
+<div class="flex items-center justify-between mb-4">
+<button class="p-2 -ml-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors">Skip</button>
+</div>
+<div class="flex items-center gap-2">
+<div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full w-full bg-primary rounded-full"></div>
+</div>
+<div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<div class="h-full w-1/2 bg-primary rounded-full"></div>
+</div>
+<div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+<div class="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-slate-700"></div>
+</div>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-2 text-right">Step 2 of 4</p>
+</div>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col px-6 pb-24 pt-2">
+<!-- Hero Text -->
+<div class="mb-6">
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2 leading-tight">
+                    How do you want to <span class="text-primary">eat</span>, Alex?
+                </h1>
+<p class="text-slate-500 dark:text-slate-400 text-base leading-relaxed">
+                    Select a lifestyle that fits your goals. You can refine this at any time in your profile.
+                </p>
+</div>
+<!-- Lifestyle Grid -->
+<div class="grid grid-cols-2 gap-4 mb-8">
+<!-- Card 1: Intermittent Fasting -->
+<label class="group relative cursor-pointer">
+<input class="peer sr-only" name="lifestyle" type="radio"/>
+<div class="relative flex flex-col h-full bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border-2 border-transparent peer-checked:border-primary peer-checked:shadow-[0_0_20px_rgba(74,222,128,0.2)] hover:border-primary/50 transition-all duration-300 shadow-sm">
+<div class="mb-4 aspect-square rounded-xl overflow-hidden relative bg-slate-50 dark:bg-white/5">
+<img alt="Intermittent Fasting" class="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-500" data-alt="Clock next to healthy food plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2LN1L9J-imK82MDX0Ym8RrBH5ElD-lQN_0f8ozEvOu5GD8kGTlS6Z_CzwYAcBQqMpDDSFWEYlsRH8rKHUr6haoo2Htx6F5-h8PDoo4sjRpk2c594c5Z8LwpsV37OnSXU85PezcYcnDibnb9LtEU-6rRujdOtYsyxnRey7LE10FxILBjMtBL0UquGtzXk6k47JufTgde-GUTfk6TO5AG34QamBtTYWHuzAUjE0h_hDsnpojtQ6wznhm17h2YLawkxA7JpQ12tcY8k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="mt-auto">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-primary text-2xl">timelapse</span>
+<div class="h-5 w-5 rounded-full border-2 border-slate-200 dark:border-slate-600 peer-checked:bg-primary peer-checked:border-primary flex items-center justify-center transition-colors">
+<div class="h-2 w-2 bg-white rounded-full opacity-0 peer-checked:opacity-100"></div>
+</div>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Fasting</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">16:8 Time-restricted</p>
+</div>
+</div>
+</label>
+<!-- Card 2: Keto -->
+<label class="group relative cursor-pointer">
+<input checked="" class="peer sr-only" name="lifestyle" type="radio"/>
+<div class="relative flex flex-col h-full bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border-2 border-transparent peer-checked:border-primary peer-checked:shadow-[0_0_20px_rgba(74,222,128,0.2)] hover:border-primary/50 transition-all duration-300 shadow-sm ring-offset-2 ring-offset-background-light dark:ring-offset-background-dark">
+<!-- Selected Checkmark Overlay (Custom Logic for Checked State) -->
+<div class="absolute top-3 right-3 z-10 opacity-0 peer-checked:opacity-100 transition-opacity">
+<div class="bg-primary text-background-dark rounded-full p-0.5">
+<span class="material-symbols-outlined text-base font-bold block">check</span>
+</div>
+</div>
+<div class="mb-4 aspect-square rounded-xl overflow-hidden relative bg-slate-50 dark:bg-white/5">
+<img alt="Keto Diet" class="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-500" data-alt="Avocado salmon and healthy fats" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA06EhnvgLFSF1IdGinpcEF0PTKHn-4SBnA27yT_6XzoSIneJYY_eOjJx4N89iQCuDfXx7Fj2Gy0QDmplmy_-qexAupjct6ayJDm9YCRtKoTw23lzGCI0S4MLAzORZQMqrc2ymlq_zuQPCNOmKW4uyiVkWHnG8tbEJoX7-fsm7xme1o47tZlJzGZmDhOhi7AOXmrxdb43OaXWRymF3HcE3_e3Y71sqSks7cecmvl6Lrud2Ii6iudxRXlpA7YImgNlyzW8D0AdZjG5M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="mt-auto">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-primary text-2xl">egg_alt</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Keto</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Low carb, high fat</p>
+</div>
+</div>
+</label>
+<!-- Card 3: Vegan -->
+<label class="group relative cursor-pointer">
+<input class="peer sr-only" name="lifestyle" type="radio"/>
+<div class="relative flex flex-col h-full bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border-2 border-transparent peer-checked:border-primary peer-checked:shadow-[0_0_20px_rgba(74,222,128,0.2)] hover:border-primary/50 transition-all duration-300 shadow-sm">
+<div class="mb-4 aspect-square rounded-xl overflow-hidden relative bg-slate-50 dark:bg-white/5">
+<img alt="Vegan Diet" class="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-500" data-alt="Bowl of fresh green salad" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClznxLUZ3iywH_YdugvA5vpp3CoQa8blm6R_F1x1sdaHmTBJy_T70ZDRgHAgfOxNk-yZY1eRYnJeyVh_ODkQ4dqrn8tgsGBx6LAekkK4lOay0ukbABRwU8SccerU4eHAE1SNlKy_326YdrHtSg2kJ-VYzRlZJiTZsvLcsNEjCpxUOMJiWbeHVQ2LUcwvz95lJChxJFD2tDBR8cxGlLk9Aiv2saNc9b_a39sX8qqxzuX1W3-ZhPETB5hGQ8uTTp2dthfLcFxoNV0uc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="mt-auto">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-primary text-2xl">nutrition</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Vegan</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Plant-based nutrition</p>
+</div>
+</div>
+</label>
+<!-- Card 4: Balanced -->
+<label class="group relative cursor-pointer">
+<input class="peer sr-only" name="lifestyle" type="radio"/>
+<div class="relative flex flex-col h-full bg-surface-light dark:bg-surface-dark rounded-2xl p-4 border-2 border-transparent peer-checked:border-primary peer-checked:shadow-[0_0_20px_rgba(74,222,128,0.2)] hover:border-primary/50 transition-all duration-300 shadow-sm">
+<div class="mb-4 aspect-square rounded-xl overflow-hidden relative bg-slate-50 dark:bg-white/5">
+<img alt="Balanced Diet" class="w-full h-full object-cover opacity-90 group-hover:scale-110 transition-transform duration-500" data-alt="Balanced meal with proteins and veggies" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBgDHe6j-1zFHUnl7OHH0CFsoDAS0wlNxSlaG9xJj1O7zSscIkGhJguE4d95omIpcAW7YQkOyBwTDa5S3M5IUqebHlXJplX0oxyd8rqQr8JEfXtDgwKo5VZRt_gcKYtFA6cE2Pul15VPAZBljJ10jThU2Ze1AdcpWDY-kYf1ooqfMJJ0eCmKxOnLzeiKzCK3pEu9eigMjk-FqJv0b_syieEoBnjP9Ds-oMoJARUDtsoUsA9A6PsrfkGlQ_qx2X1Fkx8vhWlze4pgA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+<div class="mt-auto">
+<div class="flex items-center justify-between mb-1">
+<span class="material-symbols-outlined text-primary text-2xl">restaurant</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Balanced</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Flexible approach</p>
+</div>
+</div>
+</label>
+</div>
+<!-- Slider Section -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-6 shadow-sm border border-slate-100 dark:border-white/5">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<div class="bg-primary/20 p-1.5 rounded-lg text-primary">
+<span class="material-symbols-outlined text-xl">tune</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-bold">Weekly Flexibility</p>
+</div>
+<div class="bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+<p class="text-primary-dark dark:text-primary text-xs font-bold whitespace-nowrap">2 Cheat Meals</p>
+</div>
+</div>
+<div class="relative w-full h-12 flex items-center justify-center">
+<!-- Slider Track Background -->
+<div class="absolute w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<!-- Filled Track -->
+<div class="h-full bg-primary w-[40%] rounded-full"></div>
+</div>
+<!-- Slider Steps/Dots -->
+<div class="absolute w-full flex justify-between px-1 pointer-events-none">
+<div class="w-1 h-1 bg-slate-300 dark:bg-slate-500 rounded-full"></div>
+<div class="w-1 h-1 bg-slate-300 dark:bg-slate-500 rounded-full"></div>
+<div class="w-1 h-1 bg-slate-300 dark:bg-slate-500 rounded-full"></div>
+<div class="w-1 h-1 bg-slate-300 dark:bg-slate-500 rounded-full"></div>
+<div class="w-1 h-1 bg-slate-300 dark:bg-slate-500 rounded-full"></div>
+</div>
+<!-- Slider Thumb -->
+<div class="absolute left-[38%] h-8 w-8 bg-white border-4 border-primary rounded-full shadow-lg cursor-grab flex items-center justify-center transform hover:scale-110 transition-transform">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="flex justify-between text-xs text-slate-400 font-medium mt-1">
+<span>Strict</span>
+<span>Relaxed</span>
+</div>
+</div>
+</main>
+<!-- Sticky Footer CTA -->
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark pointer-events-none flex justify-center max-w-md mx-auto">
+<button class="pointer-events-auto w-full py-4 px-6 bg-primary hover:bg-primary-dark active:scale-[0.98] transition-all rounded-xl shadow-[0_8px_30px_rgb(74,222,128,0.4)] flex items-center justify-center gap-2 group">
+<span class="text-background-dark font-bold text-lg">Build My Plan</span>
+<span class="material-symbols-outlined text-background-dark group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<script>
+        // Simple script to demonstrate toggle functionality for a visual prototype
+        const cards = document.querySelectorAll('input[name="lifestyle"]');
+        cards.forEach(card => {
+            card.addEventListener('change', (e) => {
+                // In a real app, this would trigger state updates
+                // Here it just lets the CSS peer-checked classes do the work
+            });
+        });
+    </script>
+</body></html>
